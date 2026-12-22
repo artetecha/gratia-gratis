@@ -81,6 +81,12 @@ Activating the theme does not overwrite content or stored Site Editor
 customizations. Existing template customizations can override theme files, so
 review or clear those customizations when comparing the packaged templates.
 
+## Publishing Desk (MCP)
+
+[Publishing Desk](https://github.com/artetecha/publishing-desk) lets AI assistants that speak MCP save articles as drafts. Its endpoint is `https://www.gratia.gratis/wp-json/publishing-desk/mcp`. Assistants connect either by signing in with OAuth, where the user approves the connection on a consent page, or with an Application Password. Composer installs it with the [MCP Adapter](https://github.com/WordPress/mcp-adapter) plugin, and the `20261222_0001_activate_publishing_desk` migration activates both.
+
+`wp-config.php` sets `WP_MCP_AUTOLOAD` to `false`. Without it, MCP Adapter looks for an autoloader inside its own plugin directory, which a root Composer install never creates, and does not load. Its classes come from the root autoloader instead.
+
 ## Upsun runtime and caching
 
 The `gg` application uses PHP 8.4 with MariaDB and Redis. Uploads and cache
